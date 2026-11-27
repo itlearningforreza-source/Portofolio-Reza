@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="Personal portfolio — Finance, Data, Technology, Research, and Product Building.">
+<title>Reza — Personal Portfolio</title>
+
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --secondary: #6e6e73;
+  --border: #d2d2d7;
+  --accent: #345b4f;
+
+  --max-width: 1040px;
+  --radius: 20px;
+
+  --font: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(var(--max-width), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* NAVIGATION */
+
+.nav {
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(245, 245, 247, .88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(210, 210, 215, .65);
+}
+
+.nav-inner {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.nav-links a {
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+/* HERO */
+
+.hero {
+  padding-top: 120px;
+  padding-bottom: 110px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  font-weight: 650;
+  max-width: 850px;
+  margin: 24px 0;
+}
+
+.hero h1 span {
+  color: var(--secondary);
+}
+
+.hero-description {
+  max-width: 590px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 19px;
+  background: var(--accent);
+  color: white;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 550;
+  transition: transform .2s, opacity .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.text-link {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 650;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--secondary);
+  max-width: 600px;
+  font-size: 15px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.about-title {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.about-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-top: 0;
+}
+
+.about-content p + p {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* PROJECTS */
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid rgba(210, 210, 215, .55);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.project:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .045);
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.project h3 {
+  font-size: 25px;
+  font-weight: 620;
+  letter-spacing: -.04em;
+  margin: 30px 0 10px;
+}
+
+.project p {
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.75;
+  margin-bottom: 25px;
+}
+
+.project-status {
+  color: var(--accent);
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-tech span {
+  font-size: 11px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border-radius: 100px;
+  color: var(--secondary);
+}
+
+/* FOCUS AREAS */
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.focus-item {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.focus-item h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  letter-spacing: -.02em;
+}
+
+.focus-item p {
+  font-size: 14px;
+  color: var(--secondary);
+  margin: 0;
+  line-height: 1.75;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 55px;
+}
+
+.contact-box h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin: 14px 0;
+  max-width: 650px;
+}
+
+.contact-box p {
+  color: var(--secondary);
+  font-size: 15px;
+  max-width: 550px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+/* SMALL MOTION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 90px;
+    padding-bottom: 75px;
+  }
+
+  .hero h1 {
+    font-size: 55px;
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .contact-box {
+    padding: 30px 24px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    font-size: 11px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-links a:nth-child(2) {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">Reza.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#focus">Focus</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="reveal">
+    <div class="label">Finance · Data · Technology</div>
+
+    <h1>
+      Curious about<br>
+      <span>how things work.</span>
+    </h1>
+
+    <p class="hero-description">
+      I explore the intersection of finance, data, and technology.
+      Turning curiosity into research, ideas into systems,
+      and knowledge into practical solutions.
+    </p>
+
+    <div class="actions">
+      <a href="#work" class="button">
+        Explore my work ↗
+      </a>
+
+      <a href="#about" class="text-link">
+        More about me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about reveal">
+
+    <div class="about-title">
+      ABOUT
+    </div>
+
+    <div class="about-content">
+      <p>
+        I am an independent learner interested in financial markets,
+        economics, quantitative analysis, and technology.
+        My goal is to understand complex systems
+        and build things that make them easier to understand.
+      </p>
+
+      <p>
+        My learning process combines analytical thinking,
+        research, experimentation, and practical implementation.
+        I am particularly interested in how data and technology
+        can improve financial decisions and create useful products.
+      </p>
+
+      <p>
+        Currently developing my skills in finance, statistics,
+        software engineering, and data analysis.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="label">SELECTED PROJECTS</div>
+      <h2>Things I'm building.</h2>
+      <p>
+        Projects driven by curiosity, real problems,
+        and a desire to learn through execution.
+      </p>
+    </div>
+
+    <div class="projects">
+
+      <article class="project reveal">
+        <div class="project-meta">
+          <span>FINANCE / DATA</span>
+          <span class="project-status">In development</span>
+        </div>
+
+        <h3>ERIN</h3>
+
+        <p>
+          A financial research platform exploring the integration
+          of market data, fundamental analysis, financial modeling,
+          and research workflows into a modular system.
+        </p>
+
+        <div class="project-tech">
+          <span>Financial Research</span>
+          <span>Data Engineering</span>
+          <span>Analytics</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-meta">
+          <span>HARDWARE / SOFTWARE</span>
+          <span class="project-status">Prototype</span>
+        </div>
+
+        <h3>ENVIRON AI</h3>
+
+        <p>
+          An environmental monitoring project using ESP32
+          and sensors to collect environmental data,
+          with Python-based monitoring and visualization.
+        </p>
+
+        <div class="project-tech">
+          <span>ESP32</span>
+          <span>Python</span>
+          <span>IoT</span>
+          <span>Sensor Systems</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-meta">
+          <span>DATA SCIENCE</span>
+          <span class="project-status">Learning / Research</span>
+        </div>
+
+        <h3>Data & Modeling</h3>
+
+        <p>
+          Exploring statistical analysis, machine learning,
+          data visualization, and model evaluation
+          to transform raw information into insight.
+        </p>
+
+        <div class="project-tech">
+          <span>Statistics</span>
+          <span>Python</span>
+          <span>Machine Learning</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-meta">
+          <span>BUSINESS / FINANCE</span>
+          <span class="project-status">Exploration</span>
+        </div>
+
+        <h3>Financial Modeling</h3>
+
+        <p>
+          Building practical analytical tools for financial
+          evaluation, business economics, cost analysis,
+          investment research, and decision support.
+        </p>
+
+        <div class="project-tech">
+          <span>Excel</span>
+          <span>Modeling</span>
+          <span>Economics</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS -->
+<section id="focus">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="label">AREAS OF INTEREST</div>
+      <h2>Three connected disciplines.</h2>
+    </div>
+
+    <div class="focus-grid">
+
+      <article class="focus-item reveal">
+        <h3>Finance & Economics</h3>
+        <p>
+          Financial markets, investment research,
+          fundamental analysis, valuation,
+          macroeconomics, and risk.
+        </p>
+      </article>
+
+      <article class="focus-item reveal">
+        <h3>Data & Quantitative</h3>
+        <p>
+          Statistics, analytical reasoning,
+          data exploration, modeling,
+          and evidence-based decision making.
+        </p>
+      </article>
+
+      <article class="focus-item reveal">
+        <h3>Technology</h3>
+        <p>
+          Software development, automation,
+          AI-assisted workflows, data systems,
+          and practical experimentation.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-box reveal">
+
+      <div class="label">CONTACT</div>
+
+      <h2>Let's build something meaningful.</h2>
+
+      <p>
+        Open to learning opportunities, collaboration,
+        research, and projects across finance,
+        data, and technology.
+      </p>
+
+      <div class="actions">
+        <a
+          class="button"
+          href="mailto:YOUR_EMAIL@example.com">
+          Get in touch ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="container">
+  <span>© <span id="year"></span> Reza</span>
+  <span>Designed with clarity and purpose.</span>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  const elements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    elements.forEach(element => observer.observe(element));
+  } else {
+    elements.forEach(element =>
+      element.classList.add("visible")
+    );
+  }
+</script>
+
+</body>
+</html>
